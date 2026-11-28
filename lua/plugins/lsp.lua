@@ -58,6 +58,7 @@ return {
         "clangd",
         "gopls",
         "rust_analyzer",
+        "zk",
       }
       for _, server in ipairs(servers) do
         local cfg = vim.lsp.config[server] or {}
