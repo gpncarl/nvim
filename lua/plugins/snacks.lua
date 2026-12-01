@@ -13,7 +13,7 @@ return {
     },
     opts = {
       animate = {
-        enabled = vim.g.user_animate
+        enabled = false,
       },
       bigfile = {},
       image = {},

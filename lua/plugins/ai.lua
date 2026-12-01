@@ -1,41 +1,5 @@
 return {
   {
-    "carlos-algms/agentic.nvim",
-    enabled = false,
-    opts = {
-      provider = "claude-agent-acp",
-    },
-    keys = {
-      {
-        "<leader>aa",
-        function() require("agentic").toggle() end,
-        mode = { "n", "v" },
-        desc = "Toggle Agentic Chat"
-      },
-      {
-        "<leader>at",
-        function() require("agentic").add_selection_or_file_to_context() end,
-        mode = { "n", "v" },
-        desc = "Add file or selection to Agentic to Context"
-      },
-      {
-        "<leader>an",
-        function() require("agentic").new_session() end,
-        mode = { "n", "v" },
-        desc = "New Agentic Session"
-      },
-      {
-        "<leader>ar",
-        function()
-          require("agentic").restore_session()
-        end,
-        desc = "Agentic Restore session",
-        silent = true,
-        mode = { "n", "v" },
-      },
-    },
-  },
-  {
     "folke/sidekick.nvim",
     lazy = false,
     cmd = { "Sidekick" },
@@ -90,34 +54,5 @@ return {
       },
     },
     opts = {},
-  },
-  {
-    "coder/claudecode.nvim",
-    enabled = false,
-    dependencies = { "folke/snacks.nvim" },
-    cmd = {
-      "ClaudeCode",
-      "ClaudeCodeSend",
-    },
-    keys = {
-      { "<leader>aa", "<cmd>ClaudeCode<cr>",            desc = "Toggle Claude" },
-      { "<leader>af", "<cmd>ClaudeCodeFocus<cr>",       desc = "Focus Claude" },
-      { "<leader>am", "<cmd>ClaudeCodeSelectModel<cr>", desc = "Select Claude model" },
-      { "<leader>at", "<cmd>ClaudeCodeAdd %<cr>",       desc = "Add current buffer" },
-      { "<leader>at", "<cmd>ClaudeCodeSend<cr>",        mode = "v",                  desc = "Send to Claude" },
-      {
-        "<leader>as",
-        "<cmd>ClaudeCodeTreeAdd<cr>",
-        desc = "Add file",
-        ft = { "NvimTree", "neo-tree", "oil", "minifiles", "netrw" },
-      },
-    },
-    opts = {
-      focus_after_send = true,
-      diff_opts = {
-        open_in_new_tab = true,
-        hide_terminal_in_new_tab = true,
-      }
-    },
   },
 }
