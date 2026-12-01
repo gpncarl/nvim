@@ -86,13 +86,11 @@ return {
         require("fzf-lua").register_ui_select()
         return vim.ui.select(...)
       end
+      vim.api.nvim_create_user_command("F", "FzfLua global")
     end,
-    opts = {
-      fzf_opts = {
-        ["--cycle"] = true,
-        ["--layout"] = "default",
-      },
-      winopts = {
+    opts = function()
+      local wopts = {
+        backdrop = 40,
         border = "none",
         height = 1 - 0.618,
         width = 1,
@@ -102,13 +100,21 @@ return {
           hidden = true,
           border = "none",
         },
-      },
-      keymap = {
-        builtin = {
-          ["<c-_>"] = "toggle-preview",
-          ["<c-/>"] = "toggle-preview",
+      }
+      return {
+        fzf_opts = {
+          ["--cycle"] = true,
+          ["--layout"] = "default",
         },
-      },
-    },
+        winopts = wopts,
+        keymap = {
+          builtin = {
+            ["<c-_>"] = "toggle-preview",
+            ["<c-/>"] = "toggle-preview",
+          },
+        },
+        builtin = { winopts = wopts },
+      }
+    end
   },
 }
