@@ -19,9 +19,7 @@ return {
       image = {},
       scope = {},
       indent = {
-        chunk = {
-          enabled = false,
-        }
+        enabled = false,
       },
       input = {},
       picker = {
