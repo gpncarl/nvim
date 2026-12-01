@@ -87,12 +87,9 @@ return {
         return vim.ui.select(...)
       end
     end,
-    opts = {
-      fzf_opts = {
-        ["--cycle"] = true,
-        ["--layout"] = "default",
-      },
-      winopts = {
+    opts = function()
+      local wopts = {
+        backdrop = 40,
         border = "none",
         height = 1 - 0.618,
         width = 1,
@@ -102,13 +99,25 @@ return {
           hidden = true,
           border = "none",
         },
-      },
-      keymap = {
-        builtin = {
-          ["<c-_>"] = "toggle-preview",
-          ["<c-/>"] = "toggle-preview",
+      }
+      return {
+        "telescope",
+        winopts = wopts,
+        builtin = { winopts = wopts },
+        actions = {
+          files = { true },
         },
-      },
-    },
+        files = {
+          hidden = false,
+          follow = true,
+        },
+        buffers = {
+          keymap = false,
+          actions = false,
+          ignore_current_buffer = true,
+        },
+        args = { actions = false },
+      }
+    end
   },
 }
