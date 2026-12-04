@@ -86,7 +86,7 @@ return {
         require("fzf-lua").register_ui_select()
         return vim.ui.select(...)
       end
-      vim.api.nvim_create_user_command("F", "FzfLua global")
+      vim.api.nvim_create_user_command("F", "FzfLua global", {})
     end,
     opts = function()
       local wopts = {
