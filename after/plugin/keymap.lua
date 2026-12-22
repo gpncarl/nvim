@@ -1,6 +1,7 @@
 local map = vim.keymap.set
 map("t", "<c-w>", "<c-\\><c-n><c-w>")
 map("t", "<esc><esc>", "<c-\\><c-n>")
+map("t", "<c-]><c-]>", "<c-\\><c-n>")
 
 map("n", "<leader>ch", function()
   if vim.o.autowrite then
